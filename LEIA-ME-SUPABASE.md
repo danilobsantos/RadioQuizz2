@@ -11,7 +11,7 @@ Projeto: `sxhwkkplxaotpxtgbzqe` — painel em https://supabase.com/dashboard/pro
 
 ### Atualizações do banco
 **Jeito mais fácil:** rode o arquivo [`supabase/ATUALIZAR-BANCO.sql`](supabase/ATUALIZAR-BANCO.sql), que junta
-todas as atualizações de 005 a 021 e pode ser rodado mais de uma vez. No fim ele mostra uma tabela com OK em cada parte.
+todas as atualizações de 005 a 023 e pode ser rodado mais de uma vez. No fim ele mostra uma tabela com OK em cada parte.
 Pelo celular, abra o link "raw" do arquivo no GitHub, selecione tudo, copie e cole no SQL Editor.
 
 Ou rode cada arquivo novo, na ordem do número:
@@ -54,6 +54,11 @@ Quando o projeto ganhar um arquivo novo em `supabase/migrations/`, rode só esse
   dois anúncios de 15 s (tocam em sequência) ou um de 30 s (ocupa a posição inteira).
 - `021_varios_videos.sql` — vários vídeos por anunciante (sorteado ou escolhido na grade) e vídeo tocando inteiro,
   no tamanho em que foi enviado.
+- `022_um_horario_por_rodada.sql` — não deixa agendar duas perguntas no mesmo dia e horário (mesmo horário da grade
+  ou horários que se cruzam). Mostra no fim as que já estavam duplicadas.
+- `023_agendador_robusto.sql` — o agendador fecha, pula e abre as perguntas cada passo por conta própria: um erro
+  (por exemplo na escolha dos anúncios) não trava mais a pergunta anterior no ar nem faz pular a seguinte; a pergunta
+  entra no ar sem anúncio. Os erros e os últimos avisos aparecem no Diagnóstico do agendamento (Ao vivo).
 
 ## 2. Ligar as formas de login
 O ouvinte entra com **Google** ou com **e-mail e código**, e na primeira vez completa o cadastro (nome, CPF e
@@ -67,7 +72,7 @@ Em **Authentication → URL Configuration**:
 ### Google (uma vez só)
 1. Entre em **console.cloud.google.com** com o Gmail da rádio e crie um projeto (ex.: "Quiz Difusora").
 2. **APIs e serviços → Tela de consentimento OAuth** (ou "Google Auth Platform → Branding"):
-   - Tipo de usuário **Externo**; nome do app **Pergunta da Hora – Difusora**; e-mail de suporte da rádio; logotipo.
+   - Tipo de usuário **Externo**; nome do app **Quiz Premiado – Difusora**; e-mail de suporte da rádio; logotipo.
    - Página inicial: `https://quiz.difusora.fm.br`
    - Política de privacidade: `https://quiz.difusora.fm.br/privacidade.html` (revise e complete o texto desse
      arquivo, em `public/privacidade.html`, com o e-mail e o telefone da rádio).
